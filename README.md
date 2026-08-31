@@ -102,6 +102,18 @@ MIT — see [LICENSE](LICENSE).
 Not affiliated with the WLED project. It only talks to WLED's public JSON API
 (`/presets.json`, `/json/state`, `/json/info`) and its websocket.
 
+## How this was built
+
+This was written by AI. The code came out of a back-and-forth with Claude (Anthropic's Claude
+Opus 5, run through Claude Code): I described the interface I wanted, Claude wrote and revised it,
+and I tested each round on my own WLED hardware.
+
+Treat it the way you'd treat any code from a stranger on the internet. It's MIT licensed and comes
+with no warranty. It only uses WLED's documented JSON API and doesn't modify your presets or your
+WLED configuration — its own settings live in your browser, and optionally in a separate
+`/pgroups.json` on the device. The source is one readable file, `pset.max.htm`, if you'd like to
+look before you upload.
+
 ## Author
 
 Made by j0nz. Bugs and ideas: open an issue, or email <wled@hall.co.nz>.
