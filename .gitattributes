@@ -1,0 +1,3 @@
+# Keep LF everywhere: the .htm is uploaded to an ESP32 filesystem, and CRLF
+# would add about a kilobyte for nothing.
+* text=auto eol=lf

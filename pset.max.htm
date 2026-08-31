@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Presets</title>
+<style>
+:root{
+  --bg:#f2f3f7; --bg2:#ffffff; --card:#ffffff; --card2:#e9ebf1;
+  --tx:#15171c; --tx2:#5c6270; --line:#d7dae3;
+  --acc:#2f7bff; --acc-tx:#ffffff; --warn:#d63b3b;
+  --sh:0 1px 2px rgba(16,20,30,.10),0 4px 14px rgba(16,20,30,.06);
+  --r:14px; --hh:150px;
+}
+html[data-t="dark"]{
+  --bg:#0f1116; --bg2:#14161c; --card:#1b1e26; --card2:#252935;
+  --tx:#eef0f5; --tx2:#9aa1b1; --line:#2c313d;
+  --acc:#4d8dff; --acc-tx:#08111f; --warn:#ff6b6b;
+  --sh:0 1px 2px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  overscroll-behavior-y:none;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+.hide{display:none!important}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:40;background:var(--bg2);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.hbar{display:flex;align-items:center;gap:4px;height:52px;padding:0 6px}
+.hbtn{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  color:var(--tx2);flex:0 0 auto;
+}
+.hbtn:active{background:var(--card2)}
+.hbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.hbtn.on{color:var(--acc)}
+#name{
+  flex:1;min-width:0;font-weight:650;font-size:17px;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#name small{display:block;font-weight:400;font-size:11px;color:var(--tx2);line-height:1.1}
+
+/* ---------- search ---------- */
+#find{display:none;padding:0 12px 8px;gap:8px;align-items:center}
+#find.on{display:flex}
+#q{
+  flex:1;min-width:0;background:var(--card2);border:1px solid transparent;
+  border-radius:12px;padding:9px 12px;font-size:15px;
+}
+#q:focus{outline:none;border-color:var(--acc);background:var(--bg2)}
+
+/* ---------- group chips ---------- */
+#chips{
+  display:flex;gap:8px;overflow-x:auto;padding:6px 10px 9px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+#chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:7px 14px;border-radius:999px;background:var(--card2);
+  color:var(--tx2);font-size:14px;font-weight:600;white-space:nowrap;
+  border:1px solid transparent;
+}
+.chip.sel{background:var(--acc);color:var(--acc-tx)}
+
+/* ---------- layout ---------- */
+#wrap{display:flex;align-items:flex-start}
+main{flex:1;min-width:0;padding:4px 10px 28px}
+#rail{display:none}
+@media (min-width:820px){
+  #rail{
+    display:block;position:sticky;top:var(--hh);flex:0 0 216px;width:216px;
+    max-height:calc(100vh - var(--hh));overflow-y:auto;
+    padding:14px 6px 24px 12px;
+  }
+  #chips{display:none}
+  main{padding:10px 16px 40px 8px}
+}
+.ri{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;
+  border-radius:12px;color:var(--tx2);font-size:14.5px;font-weight:600;text-align:left;
+}
+.ri .b{width:3px;height:20px;border-radius:2px;background:transparent;flex:0 0 auto}
+.ri .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri .c{font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
+.ri.sel{background:var(--card2);color:var(--tx)}
+.ri.sel .b{background:var(--acc)}
+.ri.cur{color:var(--tx)}
+.ri.cur .b{background:var(--acc);opacity:.45}
+.rh{padding:6px 13px 8px;font-size:11px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--tx2);opacity:.7}
+
+/* ---------- group sections ---------- */
+.gsec{margin-bottom:4px}
+.gh{
+  position:sticky;top:var(--hh);z-index:20;display:flex;align-items:center;gap:8px;
+  width:100%;padding:10px 4px 7px;background:var(--bg);text-align:left;
+}
+.gh .gt{font-size:12.5px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gh .gc{font-size:12px;color:var(--tx2);opacity:.55;font-variant-numeric:tabular-nums}
+.ghx{margin-left:auto;display:grid;place-items:center;width:34px;height:30px;
+  border-radius:9px;flex:0 0 auto}
+.ghx:active{background:var(--card2)}
+.gh .cv{width:15px;height:15px;
+  stroke:var(--tx2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.6;transition:transform .18s}
+.gha{margin-left:auto;flex:0 0 auto;padding:5px 12px;border-radius:999px;
+  background:var(--card2);color:var(--tx2);font-size:12px;font-weight:650;letter-spacing:.02em}
+.gsec.col .cv{transform:rotate(-90deg)}
+.gsec.col .grid{display:none}
+.gsec.plain .gh{display:none}
+.ghint{color:var(--tx2);font-size:13px;padding:2px 4px 10px;opacity:.75}
+
+/* ---------- preset tiles ---------- */
+.grid{display:grid;gap:10px;padding-bottom:8px}
+.grid[data-c="auto"]{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+.grid[data-c="1"]{grid-template-columns:1fr}
+.grid[data-c="2"]{grid-template-columns:1fr 1fr}
+.grid[data-c="3"]{grid-template-columns:1fr 1fr 1fr;gap:7px}
+.ps{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--sh);padding:14px 12px;min-height:66px;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  text-align:left;transition:transform .08s,background .12s;
+}
+/* S — genuinely small: fewer pixels tall, tighter type, no "PLAYLIST" word */
+.grid[data-c="3"] .ps{min-height:46px;padding:7px 8px;border-radius:13px;gap:1px}
+.grid[data-c="3"] .ps .t{font-size:12px}
+.grid[data-c="3"] .ps .s{font-size:9px}
+.grid[data-c="3"] .pw{display:none}
+/* M */
+.grid[data-c="auto"] .ps{min-height:60px;padding:12px 11px;border-radius:17px}
+.grid[data-c="auto"] .ps .t{font-size:14px}
+/* L */
+.grid[data-c="2"] .ps{min-height:78px;padding:16px 14px;border-radius:22px}
+.grid[data-c="2"] .ps .t{font-size:16px}
+/* XL */
+.grid[data-c="1"] .ps{min-height:92px;padding:18px 16px;border-radius:26px}
+.grid[data-c="1"] .ps .t{font-size:18px;-webkit-line-clamp:1}
+/* on anything wider than a phone the sizes cap the tile WIDTH instead of
+   splitting the screen into 1/2/3 giant columns */
+@media (min-width:560px){
+  .grid[data-c="3"]{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+  .grid[data-c="auto"]{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .grid[data-c="2"]{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .grid[data-c="1"]{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+}
+.ps:active{transform:scale(.97)}
+.ps .t{font-weight:600;font-size:15px;line-height:1.25;
+  overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ps .s{font-size:11px;color:var(--tx2);letter-spacing:.03em}
+.ps.act{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
+.ps.act .s{color:var(--acc-tx);opacity:.8}
+.empty{color:var(--tx2);text-align:center;padding:44px 20px;font-size:15px}
+
+/* ---------- now playing ---------- */
+#now{display:flex;align-items:center;gap:9px;padding:6px 12px 0;font-size:13px;
+  color:var(--tx2);min-width:0;width:100%;text-align:left}
+#now .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);flex:0 0 auto;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+#now.off .dot{background:var(--tx2);box-shadow:none}
+#nowT{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nowT b{color:var(--tx);font-weight:650}
+.plb{color:var(--acc);font-weight:700}
+.ps.act .plb{color:var(--acc-tx)}
+
+/* ---------- colour swatches ---------- */
+.sws{display:flex;flex-wrap:wrap;gap:9px;padding:12px}
+.swatch{width:36px;height:36px;border-radius:50%;border:2px solid transparent;
+  display:grid;place-items:center;flex:0 0 auto}
+.swatch i{width:28px;height:28px;border-radius:50%;display:block}
+.swatch.sel{border-color:var(--tx)}
+
+/* ---------- dock: peek + brightness, under the title ---------- */
+#dock{padding:7px 12px 2px}
+#peek{
+  display:block;width:100%;height:14px;background:#000;border-radius:7px;
+  image-rendering:pixelated;image-rendering:crisp-edges;transition:filter .25s;
+}
+#bri{
+  padding:2px 2px 0;
+  display:flex;align-items:center;gap:12px;
+}
+#bri svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:var(--tx2);
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:26px;background:none;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--card2)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--card2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;
+  border-radius:50%;background:var(--acc);border:3px solid var(--bg2);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(--bg2);
+  border-radius:50%;background:var(--acc)}
+#briv{width:38px;text-align:right;font-size:13px;color:var(--tx2);font-variant-numeric:tabular-nums}
+
+/* ---------- rolldown settings ---------- */
+#scrim{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:opacity .22s}
+#scrim.open{opacity:1;pointer-events:auto}
+#panel{
+  position:fixed;left:0;right:0;top:0;z-index:50;background:var(--bg2);
+  border-bottom:1px solid var(--line);border-radius:0 0 18px 18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  max-height:92vh;display:flex;flex-direction:column;
+  transform:translateY(-102%);transition:transform .26s cubic-bezier(.3,.8,.4,1);
+  padding-top:env(safe-area-inset-top);
+}
+#panel.open{transform:translateY(0)}
+@media (min-width:820px){
+  #panel{left:50%;right:auto;width:560px;transform:translate(-50%,-102%);
+    border-radius:0 0 20px 20px}
+  #panel.open{transform:translate(-50%,0)}
+}
+.pbar{display:flex;align-items:center;gap:6px;height:52px;padding:0 6px;
+  border-bottom:1px solid var(--line);flex:0 0 auto}
+.ptitle{flex:1;font-weight:650;font-size:16px;padding-left:6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 12px 20px}
+.sec{margin:16px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--tx2)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;
+  border-bottom:1px solid var(--line);min-height:50px}
+.row:last-child{border-bottom:0}
+.row .lbl{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sub{font-size:12px;color:var(--tx2);white-space:nowrap}
+.seg{display:flex;background:var(--card2);border-radius:10px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;border-radius:8px;font-size:13px;font-weight:600;color:var(--tx2)}
+.seg button.sel{background:var(--acc);color:var(--acc-tx)}
+.sw{width:48px;height:28px;border-radius:99px;background:var(--card2);position:relative;flex:0 0 auto;
+  transition:background .16s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .16s}
+.sw.on{background:var(--acc)}
+.sw.on::after{transform:translateX(20px)}
+.ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  color:var(--tx2);background:var(--card2);flex:0 0 auto}
+.ib:active{opacity:.6}
+.ib[disabled]{opacity:.28}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round}
+.ib.dz{color:var(--warn)}
+.txt{flex:1;min-width:0;background:var(--card2);border:1px solid transparent;border-radius:9px;
+  padding:9px 10px;font-size:15px;width:100%}
+.txt:focus{outline:none;border-color:var(--acc);background:var(--bg2)}
+.btn{display:block;width:100%;padding:12px;border-radius:var(--r);background:var(--card2);
+  color:var(--tx);font-size:15px;font-weight:600;text-align:center;margin-top:10px;
+  border:1px solid var(--line)}
+.btn.pri{background:var(--acc);color:var(--acc-tx);border-color:transparent}
+.btn:active{opacity:.75}
+.btn2{display:flex;gap:10px}
+.btn2 .btn{margin-top:10px}
+.gname{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.cnt{font-size:12px;color:var(--tx2);flex:0 0 auto}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:0 0 auto;
+  display:grid;place-items:center}
+.chk.on{background:var(--acc);border-color:var(--acc)}
+.chk svg{width:14px;height:14px;stroke:var(--acc-tx);stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.chk.on svg{opacity:1}
+.pick{display:flex;align-items:center;gap:11px;padding:11px 12px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.pick:last-child{border-bottom:0}
+textarea{width:100%;min-height:110px;background:var(--card2);border:1px solid var(--line);
+  border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;
+  color:var(--tx);resize:vertical}
+#toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,14px);
+  background:var(--card);color:var(--tx);border:1px solid var(--line);
+  padding:10px 16px;border-radius:99px;font-size:14px;box-shadow:var(--sh);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#off{background:var(--warn);color:#fff;font-size:13px;text-align:center;padding:5px}
+</style>
+
+<script>
+/* Runs before anything is painted, so a dark install never flashes white.
+   The settings and palettes live here; the rest of the app is at the end
+   of the body. */
+"use strict";
+var LS = "wled_pgroups_v1";                  // browser storage key
+
+var cfg = {
+  v:2, theme:"auto", accent:"blue", shade:"charcoal", cols:"auto",
+  showAll:true, showUngrouped:true, showPlaylists:true, showNow:true,
+  showBri:true, showRecent:true, showSearch:true, peek:true, sync:false,
+  groups:[],                                 // [{id, name, presets:[id,...]}]
+  collapsed:{},                              // {sectionId: true}
+  recent:[]                                  // preset ids, most recent first
+};
+
+/* accent colours — [key, label, hex] */
+var ACCENTS = [
+  ["blue","Blue","#2f7bff"],   ["indigo","Indigo","#6366f1"],
+  ["violet","Violet","#a855f7"],["pink","Pink","#ec4899"],
+  ["red","Red","#ef4444"],     ["orange","Orange","#f97316"],
+  ["amber","Amber","#f5b301"], ["lime","Lime","#84cc16"],
+  ["green","Green","#22c55e"], ["teal","Teal","#14b8a6"],
+  ["cyan","Cyan","#06b6d4"],   ["slate","Slate","#64748b"]
+];
+/* dark backgrounds — key: [bg, bg2, card, card2, line] */
+var SHADES = {
+  charcoal: ["#0f1116","#14161c","#1b1e26","#252935","#2c313d"],
+  midnight: ["#0a0f1e","#0e1528","#141d33","#1e2842","#26314d"],
+  black:    ["#000000","#08080a","#111114","#1c1c20","#28282e"],
+  warm:     ["#14110f","#1a1614","#231e1a","#2e2723","#3a322c"]
+};
+var SHADE_LIST = [["charcoal","Charcoal"],["midnight","Midnight"],["black","Black"],["warm","Warm"]];
+
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function accentHex(){
+  for (var i=0;i<ACCENTS.length;i++) if (ACCENTS[i][0] === cfg.accent) return ACCENTS[i][2];
+  return ACCENTS[0][2];
+}
+function accentName(){
+  for (var i=0;i<ACCENTS.length;i++) if (ACCENTS[i][0] === cfg.accent) return ACCENTS[i][1];
+  return ACCENTS[0][1];
+}
+/* readable text colour on top of an accent fill */
+function onColor(hex){
+  var r = parseInt(hex.substr(1,2),16)/255, g = parseInt(hex.substr(3,2),16)/255, b = parseInt(hex.substr(5,2),16)/255;
+  var f = function(c){ return c <= .03928 ? c/12.92 : Math.pow((c+.055)/1.055, 2.4); };
+  var L = .2126*f(r) + .7152*f(g) + .0722*f(b);
+  return L > .45 ? "#101216" : "#ffffff";
+}
+function applyTheme(){
+  var dark = cfg.theme === "dark" || (cfg.theme === "auto" && mq && mq.matches);
+  var root = document.documentElement, s = root.style;
+  root.setAttribute("data-t", dark ? "dark" : "light");
+
+  var acc = accentHex();
+  s.setProperty("--acc", acc);
+  s.setProperty("--acc-tx", onColor(acc));
+
+  var sh = dark ? (SHADES[cfg.shade] || SHADES.charcoal) : null;
+  ["--bg","--bg2","--card","--card2","--line"].forEach(function(v,i){
+    if (sh) s.setProperty(v, sh[i]); else s.removeProperty(v);
+  });
+
+  var m = document.querySelector('meta[name=theme-color]');
+  if (m) m.content = dark ? sh[1] : "#ffffff";
+}
+
+/* enough of the saved settings to paint the right colours immediately */
+try{
+  var early = JSON.parse(localStorage.getItem(LS) || "null");
+  if (early) ["theme","accent","shade"].forEach(function(k){
+    if (typeof early[k] === "string") cfg[k] = early[k];
+  });
+}catch(e){}
+applyTheme();
+if (mq && mq.addEventListener) mq.addEventListener("change", function(){ if (cfg.theme === "auto") applyTheme(); });
+</script>
+</head>
+<body>
+
+<header>
+  <div class="hbar">
+    <button class="hbtn" id="mBtn" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <button id="name" title="Tap to copy address"><span id="dev">WLED</span><small id="sub">connecting…</small></button>
+    <button class="hbtn" id="sBtn" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+    <button class="hbtn" id="pwr" aria-label="Power">
+      <svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></svg>
+    </button>
+  </div>
+  <div id="off" class="hide">Offline — showing demo data</div>
+  <button id="now" class="hide"><span class="dot"></span><span id="nowT"></span></button>
+  <div id="dock">
+    <canvas id="peek" class="hide" width="16" height="1"></canvas>
+    <div id="bri">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <input type="range" id="briR" min="1" max="255" value="128">
+      <span id="briv">50%</span>
+    </div>
+  </div>
+  <div id="find"><input id="q" type="search" placeholder="Search presets" autocomplete="off" spellcheck="false"></div>
+  <nav id="chips"></nav>
+</header>
+
+<div id="wrap">
+  <aside id="rail"></aside>
+  <main id="main"></main>
+</div>
+
+<div id="scrim"></div>
+<div id="panel">
+  <div class="pbar">
+    <button class="hbtn" id="bBtn" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="ptitle" id="pTitle">Settings</div>
+    <button class="hbtn" id="xBtn" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="pbody" id="pBody"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   WLED preset interface for phones and tablets.
+   Upload to the WLED filesystem with the /edit file manager
+   and open  http://<device>/pset.htm
+   ============================================================ */
+
+var FILE = "/pgroups.json";        // optional copy kept on the ESP32
+var ICON = {
+  up:   '<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+  del:  '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>',
+  next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  tick: '<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>',
+  chev: '<svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
+};
+
+/* ---------- state ---------- */
+var presets = {};        // id -> {n:name, pl:bool}
+var order   = [];        // all preset ids, numeric ascending
+var st      = {on:false, bri:128, ps:-1, pl:-1};
+var focus   = null;      // null = every group, else group id or "playlists"
+var query   = "";        // search text
+var screen  = "main";    // settings panel: "main" | "group" | "pick"
+var editId  = null;      // group being edited
+var pickF   = "all";     // picker filter: all | ps | pl
+var addr    = "";        // mDNS / host address shown in the header
+var lastPs  = -1;        // last preset we know is running
+var spySel  = null;      // section highlighted in the rail
+var demo    = false, busy = false, briTouch = false;
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function toast(m){
+  var t = $("toast"); t.textContent = m; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+}
+function uid(){ return "g" + Date.now().toString(36) + Math.floor(Math.random()*1e4).toString(36); }
+function move(a,i,d){
+  var j = i + d;
+  if (j < 0 || j >= a.length) return false;
+  var x = a[i]; a[i] = a[j]; a[j] = x; return true;
+}
+function wide(){ return window.innerWidth >= 820; }
+
+/* ---------- config storage ---------- */
+function loadCfg(){
+  try{
+    var raw = localStorage.getItem(LS);
+    if (raw) merge(JSON.parse(raw));
+  }catch(e){}
+}
+function merge(o){
+  if (!o || typeof o !== "object") return;
+  ["theme","accent","shade","cols"].forEach(function(k){ if (typeof o[k] === "string") cfg[k] = o[k]; });
+  ["showAll","showUngrouped","showPlaylists","showNow","showBri","showRecent",
+   "showSearch","peek","sync"].forEach(function(k){
+    if (typeof o[k] === "boolean") cfg[k] = o[k];
+  });
+  if (Array.isArray(o.groups)){
+    cfg.groups = o.groups.filter(function(g){ return g && typeof g === "object"; })
+      .map(function(g){
+        return {
+          id: g.id || uid(),
+          name: String(g.name == null ? "Group" : g.name).slice(0,40),
+          presets: (Array.isArray(g.presets) ? g.presets : [])
+                     .map(Number).filter(function(n){ return n > 0; })
+        };
+      });
+  }
+  if (Array.isArray(o.recent)) cfg.recent = o.recent.map(Number).filter(function(n){ return n > 0; }).slice(0,12);
+  if (o.collapsed && typeof o.collapsed === "object") cfg.collapsed = o.collapsed;
+}
+function saveCfg(){
+  try{ localStorage.setItem(LS, JSON.stringify(cfg)); }catch(e){ toast("Could not save locally"); }
+  if (cfg.sync && !demo) devSave(true);
+}
+
+/* keep a copy on the ESP32 so other phones/tablets get the same groups */
+function devSave(quiet){
+  var fd = new FormData();
+  fd.append("data", new Blob([JSON.stringify(cfg)], {type:"application/json"}), FILE);
+  return fetch("/upload", {method:"POST", body:fd}).then(function(r){
+    if (!r.ok) throw 0;
+    if (!quiet) toast("Saved to device");
+  }).catch(function(){
+    if (!quiet) toast("Device save failed");
+  });
+}
+function devLoad(quiet){
+  return fetch(FILE + "?_=" + Date.now()).then(function(r){
+    if (!r.ok) throw 0;
+    return r.json();
+  }).then(function(j){
+    merge(j);
+    try{ localStorage.setItem(LS, JSON.stringify(cfg)); }catch(e){}
+    applyTheme(); render(); if (panelOpen()) renderPanel();
+    if (!quiet) toast("Loaded from device");
+    return true;
+  }).catch(function(){
+    if (!quiet) toast("No config on device");
+    return false;
+  });
+}
+
+/* ---------- WLED api ---------- */
+function api(path, body){
+  var opt = body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {};
+  return fetch(path, opt).then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  });
+}
+function loadPresets(){
+  return api("/presets.json").then(function(j){
+    presets = {}; order = [];
+    Object.keys(j).forEach(function(k){
+      var id = parseInt(k,10), p = j[k];
+      if (!id || id < 1 || !p || typeof p !== "object") return;
+      if (!p.n && !p.ps && !p.playlist && Object.keys(p).length === 0) return;   // empty slot
+      presets[id] = { n: p.n || ("Preset " + id), pl: !!p.playlist };
+      order.push(id);
+    });
+    order.sort(function(a,b){ return a-b; });
+    demo = false; $("off").classList.add("hide");
+  }).catch(function(){
+    if (order.length) return;                 // keep what we had
+    demo = true; $("off").classList.remove("hide");
+    presets = {}; order = [];
+    ["Warm White","Sunset","Candle","Rainbow","Party","Chase","Fireplace","Ocean","Night Light","Reading","Movie","Alert"]
+      .forEach(function(n,i){ presets[i+1] = {n:n, pl:(i===4 || i===10)}; order.push(i+1); });
+  });
+}
+function useState(j){
+  if (!j) return;
+  st.on = !!j.on;
+  if (!briTouch){ st.bri = j.bri || 0; $("briR").value = Math.max(1, st.bri); paintBri(); }
+  var ps = (typeof j.ps === "number") ? j.ps : -1;
+  /* WLED drops "ps" as soon as anything else is touched (brightness, power…),
+     so remember the last preset we applied and keep showing it. */
+  if (ps > 0 && presets[ps]) lastPs = ps; else if (lastPs > 0) ps = lastPs;
+  st.ps = ps;
+  st.pl = (j.pl != null) ? j.pl : -1;
+  paintPower(); markActive(); paintNow();
+}
+function loadState(){
+  if (demo) return Promise.resolve();
+  return api("/json/state").then(useState).catch(function(){});
+}
+
+/* ---------- peek: live LED preview ----------
+   WLED streams the strip over the /ws socket once we ask for it with
+   {"lv":true}. Frames arrive as binary: 'L', 1|2 (1D/2D), [w,h if 2D],
+   then one RGB triplet per LED. If websockets are unavailable we fall
+   back to polling /json/live.                                        */
+var ws = null, wsTries = 0, pollT = null;
+
+function peekOn(){ return cfg.peek && !demo && !document.hidden; }
+function peekApply(){
+  $("peek").classList.toggle("hide", !cfg.peek);
+  fitDock();
+  if (peekOn()) wsConnect(); else stopLive();
+  if (demo) demoPeek();
+}
+/* off-device preview so the strip isn't just a black bar */
+function demoPeek(){
+  if (demoPeek.t) return;
+  var w = 64, ph = 0;
+  demoPeek.t = setInterval(function(){
+    if (document.hidden || !cfg.peek || !demo) return;
+    ph += .09;
+    paintPixels(w, 1, function(i){
+      var a = i/w*12.6 + ph, v = st.on ? 1 : .10;
+      return [(Math.sin(a)*.5+.5)*255*v | 0, (Math.sin(a+2.1)*.5+.5)*255*v | 0, (Math.sin(a+4.2)*.5+.5)*255*v | 0];
+    });
+  }, 60);
+}
+function stopLive(){
+  if (pollT){ clearInterval(pollT); pollT = null; }
+  if (ws && ws.readyState === 1){ try{ ws.send('{"lv":false}'); }catch(e){} }
+}
+function wsConnect(){
+  if (ws && (ws.readyState === 0 || ws.readyState === 1)){
+    if (ws.readyState === 1) try{ ws.send('{"lv":true}'); }catch(e){}
+    return;
+  }
+  if (!("WebSocket" in window) || wsTries > 3) return livePoll();
+  wsTries++;
+  try{
+    ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  }catch(e){ ws = null; return livePoll(); }
+  ws.binaryType = "arraybuffer";
+  ws.onopen = function(){
+    wsTries = 0;
+    if (pollT){ clearInterval(pollT); pollT = null; }
+    if (peekOn()) try{ ws.send('{"lv":true}'); }catch(e){}
+  };
+  ws.onmessage = function(e){
+    if (typeof e.data === "string"){        // WLED also pushes state changes here
+      try{ var j = JSON.parse(e.data); useState(j.state || j); }catch(err){}
+      return;
+    }
+    drawBin(new Uint8Array(e.data));
+  };
+  ws.onclose = function(){ ws = null; if (peekOn()) setTimeout(wsConnect, 2500); };
+  ws.onerror = function(){ try{ ws.close(); }catch(e){} };
+}
+/* fallback for builds without websockets */
+function livePoll(){
+  if (pollT || !peekOn()) return;
+  pollT = setInterval(function(){
+    if (!peekOn()) return;
+    api("/json/live").then(function(j){
+      if (j && j.leds) drawHex(j.leds);
+    }).catch(function(){ clearInterval(pollT); pollT = null; });
+  }, 250);
+}
+var pctx = null, pimg = null;
+function paintPixels(w, h, get){
+  var c = $("peek");
+  if (!w || !h) return;
+  if (c.width !== w || c.height !== h || !pimg){
+    c.width = w; c.height = h;
+    c.style.height = h > 1 ? Math.min(64, Math.round(c.clientWidth * h / w)) + "px" : "14px";
+    pctx = c.getContext("2d");
+    pimg = pctx.createImageData(w, h);
+    measure();
+  }
+  var ctx = pctx, img = pimg, d = img.data, i, n = w*h, p;
+  for (i = 0; i < n; i++){
+    p = get(i);
+    d[i*4] = p[0]; d[i*4+1] = p[1]; d[i*4+2] = p[2]; d[i*4+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+function drawBin(b){
+  if (!b || b.length < 4 || b[0] !== 76) return;              // 76 = 'L'
+  var d2 = b[1] === 2, off = d2 ? 4 : 2, w, h;
+  if (d2){ w = b[2]; h = b[3]; } else { w = (b.length - off) / 3 | 0; h = 1; }
+  if (w * h * 3 + off > b.length) w = ((b.length - off) / 3 / h) | 0;
+  paintPixels(w, h, function(i){ return [b[off+i*3], b[off+i*3+1], b[off+i*3+2]]; });
+}
+function drawHex(a){
+  paintPixels(a.length, 1, function(i){
+    var v = parseInt(a[i], 16) || 0;
+    return [(v>>16)&255, (v>>8)&255, v&255];
+  });
+}
+function fitDock(){
+  $("dock").classList.toggle("hide", !cfg.peek && !cfg.showBri);
+  measure();
+}
+
+/* device name + the mDNS address it answers to */
+function loadInfo(){
+  var p = demo ? Promise.reject() : api("/json/info");
+  return p.then(function(j){
+    $("dev").textContent = j.name || "WLED";
+    /* the mDNS hostname lives in the config, not in /json/info */
+    return api("/json/cfg").then(function(c){
+      if (c && c.id && c.id.mdns) addr = c.id.mdns + ".local";
+    }).catch(function(){});
+  }).catch(function(){}).then(function(){
+    if (!addr) addr = location.hostname || "";      // whatever this page was opened with
+    $("sub").textContent = addr;
+    if (panelOpen() && screen === "main") renderMain();
+  });
+}
+function send(body){
+  if (demo){ toast("Demo mode — not connected"); return Promise.resolve(); }
+  return api("/json/state", body).then(function(){ return loadState(); })
+                                 .catch(function(){ toast("Not connected"); });
+}
+function applyPreset(id){
+  var p = presets[id];
+  st.ps = lastPs = id; st.pl = p && p.pl ? id : -1; st.on = true;   // optimistic
+  remember(id);
+  markActive(); paintNow(); paintPower();
+  if (demo){ toast("Demo: " + (p ? p.n : id)); return; }
+  send({on:true, ps:id});
+}
+function remember(id){
+  if (!cfg.showRecent) return;
+  var i = cfg.recent.indexOf(id);
+  if (i === 0) return;
+  if (i > 0) cfg.recent.splice(i,1);
+  cfg.recent.unshift(id);
+  cfg.recent = cfg.recent.slice(0,8);
+  saveCfg();
+  if (!query && !focus) render();          // the Recent row reorders
+}
+
+/* ---------- what goes on screen ---------- */
+function groupById(id){
+  for (var i=0;i<cfg.groups.length;i++) if (cfg.groups[i].id === id) return cfg.groups[i];
+  return null;
+}
+function exists(p){ return !!presets[p]; }
+function ungrouped(){
+  var used = {};
+  cfg.groups.forEach(function(g){ g.presets.forEach(function(p){ used[p] = 1; }); });
+  return order.filter(function(p){ return !used[p]; });
+}
+function playlistIds(){ return order.filter(function(p){ return presets[p].pl; }); }
+function recentIds(){ return cfg.recent.filter(exists).slice(0,8); }
+
+/* the list of sections the main column shows right now */
+function sections(){
+  if (query){
+    var hit = order.filter(function(id){ return presets[id].n.toLowerCase().indexOf(query) >= 0; });
+    return [{id:"search", name:"Matches", ids:hit, plain:true, noCollapse:true}];
+  }
+  if (focus === "playlists") return [{id:"playlists", name:"Playlists", ids:playlistIds()}];
+  if (focus === "other")     return [{id:"other", name:"Other", ids:ungrouped()}];
+  if (focus === "recent")    return [{id:"recent", name:"Recent", ids:recentIds()}];
+  if (focus){
+    var g = groupById(focus);
+    if (g) return [{id:g.id, name:g.name, ids:g.presets.filter(exists)}];
+    focus = null;
+  }
+  var out = [];
+  if (cfg.showRecent && recentIds().length) out.push({id:"recent", name:"Recent", ids:recentIds()});
+  cfg.groups.forEach(function(g){
+    out.push({id:g.id, name:g.name, ids:g.presets.filter(exists), empty:true});
+  });
+  var u = ungrouped();
+  if (!cfg.groups.length) out.push({id:"other", name:"All presets", ids:order.slice(), plain:true});
+  else if (u.length && cfg.showUngrouped) out.push({id:"other", name:"Other", ids:u});
+  return out;
+}
+
+function render(){
+  var secs = sections(), h = "";
+  secs.forEach(function(s){
+    var col = !focus && !s.noCollapse && cfg.collapsed[s.id];
+    h += '<section class="gsec' + (col ? " col" : "") + (s.plain ? " plain" : "") + '" data-s="' + esc(s.id) + '">' +
+           '<button class="gh" data-foc="' + esc(s.id) + '">' +
+             '<span class="gt">' + esc(s.name) + '</span>' +
+             '<span class="gc">' + s.ids.length + '</span>' +
+             (focus ? '<span class="gha" data-all="1">Show all</span>'
+                    : '<span class="ghx" data-col="' + esc(s.id) + '">' + ICON.chev + '</span>') +
+           '</button>' +
+           tiles(s.ids) +
+         '</section>';
+  });
+  if (!secs.length || !secs.some(function(s){ return s.ids.length; })){
+    if (query) h += '<div class="empty">Nothing matches “' + esc(query) + '”</div>';
+    else if (!order.length) h += '<div class="empty">No presets on this device yet.</div>';
+  }
+  $("main").innerHTML = h;
+  renderChips(); renderRail(); markActive(); measure();
+}
+function tiles(ids){
+  if (!ids.length) return '<div class="ghint">Empty — add presets from the menu</div>';
+  return '<div class="grid" data-c="' + cfg.cols + '">' + ids.map(function(id){
+    var p = presets[id];
+    return '<button class="ps" data-p="' + id + '">' +
+             '<span class="t">' + esc(p.n) + '</span>' +
+             '<span class="s">' +
+               (p.pl ? '<span class="plb">&#9654;<span class="pw"> PLAYLIST</span></span> · ' : "") +
+               id + '</span>' +
+           '</button>';
+  }).join("") + '</div>';
+}
+
+/* chips (phones) and rail (tablets) share one list */
+function navList(){
+  var l = [{id:"all", name:"All"}];
+  if (cfg.showRecent && recentIds().length) l.push({id:"recent", name:"Recent", n:recentIds().length});
+  cfg.groups.forEach(function(g){ l.push({id:g.id, name:g.name, n:g.presets.filter(exists).length}); });
+  var u = ungrouped();
+  if (cfg.showUngrouped && u.length && cfg.groups.length) l.push({id:"other", name:"Other", n:u.length});
+  if (cfg.showPlaylists && playlistIds().length) l.push({id:"playlists", name:"Playlists", n:playlistIds().length});
+  return l;
+}
+function renderChips(){
+  var l = navList(), n = $("chips");
+  n.innerHTML = l.map(function(t){
+    var sel = (t.id === "all") ? !focus : (focus === t.id);
+    return '<button class="chip' + (sel ? " sel" : "") + '" data-g="' + esc(t.id) + '">' + esc(t.name) + '</button>';
+  }).join("");
+  n.classList.toggle("hide", l.length < 3);
+}
+function renderRail(){
+  $("rail").innerHTML = '<div class="rh">Groups</div>' + navList().map(function(t){
+    var sel = focus ? (focus === t.id) : (t.id === "all");
+    var cur = !focus && spySel === t.id;         // whatever you are scrolled to
+    return '<button class="ri' + (sel ? " sel" : "") + (cur ? " cur" : "") + '" data-r="' + esc(t.id) + '">' +
+             '<span class="b"></span><span class="n">' + esc(t.name) + '</span>' +
+             (t.n != null ? '<span class="c">' + t.n + '</span>' : '') +
+           '</button>';
+  }).join("");
+}
+function markActive(){
+  var act = (st.pl != null && st.pl > 0) ? st.pl : st.ps;
+  var l = document.querySelectorAll(".ps");
+  for (var i=0;i<l.length;i++)
+    l[i].classList.toggle("act", st.on !== false && parseInt(l[i].dataset.p,10) === act);
+}
+function paintPower(){
+  $("pwr").classList.toggle("on", !!st.on);
+  /* WLED streams the effect colours even when the strip is off or dimmed,
+     so fade the preview to match what the LEDs are actually doing */
+  $("peek").style.filter = "brightness(" +
+    (st.on ? Math.max(.18, Math.sqrt(Math.max(0, st.bri)/255)) : .1).toFixed(2) + ")";
+}
+function paintBri(){
+  var v = parseInt($("briR").value,10);
+  $("briv").textContent = Math.round(v/255*100) + "%";
+}
+function paintNow(){
+  var n = $("now");
+  n.classList.toggle("hide", !cfg.showNow);
+  if (cfg.showNow){
+    var pl = (st.pl != null && st.pl > 0 && presets[st.pl]) ? presets[st.pl].n : null,
+        ps = (st.ps > 0 && presets[st.ps]) ? presets[st.ps].n : null, h;
+    n.classList.toggle("off", !st.on);
+    if (!st.on)                            h = "Lights off";
+    else if (pl && ps && st.pl !== st.ps)  h = "Playing <b>" + esc(pl) + "</b> &rarr; " + esc(ps);
+    else if (pl)                           h = "Playing <b>" + esc(pl) + "</b>";
+    else if (ps)                           h = "Playing <b>" + esc(ps) + "</b>";
+    else                                   h = "On &middot; no preset selected";
+    $("nowT").innerHTML = h;
+  }
+  measure();
+}
+/* sticky group headers and the rail hang off the header height */
+function measure(){
+  document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
+}
+
+/* ---------- settings panel ---------- */
+function panelOpen(){ return $("panel").classList.contains("open"); }
+function openPanel(){
+  screen = "main"; renderPanel();
+  $("panel").classList.add("open"); $("scrim").classList.add("open");
+}
+function closePanel(){
+  $("panel").classList.remove("open"); $("scrim").classList.remove("open");
+  render();
+}
+function back(){
+  if (screen === "pick"){ screen = "group"; }
+  else if (screen === "group"){ screen = "main"; editId = null; }
+  else { closePanel(); return; }
+  renderPanel();
+}
+function renderPanel(){
+  $("bBtn").classList.toggle("hide", screen === "main");
+  if (screen === "main")  return renderMain();
+  if (screen === "group") return renderGroup();
+  if (screen === "pick")  return renderPick();
+}
+
+function renderMain(){
+  $("pTitle").textContent = "Settings";
+  var h = "";
+
+  h += '<div class="sec">Groups</div><div class="box" id="glist">';
+  if (!cfg.groups.length){
+    h += '<div class="row"><span class="lbl" style="color:var(--tx2)">No groups yet</span></div>';
+  } else {
+    cfg.groups.forEach(function(g,i){
+      var n = g.presets.filter(exists).length;
+      h += '<div class="row">' +
+             '<button class="ib" data-mv="' + i + '" data-d="-1"' + (i === 0 ? " disabled" : "") + '>' + ICON.up + '</button>' +
+             '<button class="ib" data-mv="' + i + '" data-d="1"' + (i === cfg.groups.length-1 ? " disabled" : "") + '>' + ICON.down + '</button>' +
+             '<button class="gname" data-open="' + esc(g.id) + '">' + esc(g.name) + '</button>' +
+             '<span class="cnt">' + n + '</span>' +
+             '<button class="ib" data-open="' + esc(g.id) + '">' + ICON.next + '</button>' +
+           '</div>';
+    });
+  }
+  h += '</div><button class="btn pri" id="addG">+ New group</button>';
+
+  h += '<div class="sec">Theme</div><div class="box">' +
+       '<div class="row"><span class="lbl">Mode</span>' +
+         '<div class="seg" data-set="theme">' +
+           seg("theme","auto","Auto") + seg("theme","light","Light") + seg("theme","dark","Dark") +
+         '</div></div>' +
+       '<div class="row" style="padding-bottom:2px"><span class="lbl">Accent colour</span>' +
+         '<span class="sub">' + esc(accentName()) + '</span></div>' +
+       '<div class="sws">' + ACCENTS.map(function(a){
+           return '<button class="swatch' + (cfg.accent === a[0] ? " sel" : "") + '" data-acc="' + a[0] +
+                  '" title="' + a[1] + '"><i style="background:' + a[2] + '"></i></button>';
+         }).join("") + '</div>' +
+       '<div class="row" style="padding-bottom:2px"><span class="lbl">Dark background</span></div>' +
+       '<div class="sws">' + SHADE_LIST.map(function(s){
+           return '<button class="swatch' + (cfg.shade === s[0] ? " sel" : "") + '" data-shade="' + s[0] +
+                  '" title="' + s[1] + '"><i style="background:' + SHADES[s[0]][2] +
+                  ';box-shadow:inset 0 0 0 1px ' + SHADES[s[0]][4] + '"></i></button>';
+         }).join("") + '</div></div>';
+
+  h += '<div class="sec">Layout</div><div class="box">' +
+       '<div class="row"><span class="lbl">Tile size</span>' +
+         '<div class="seg" data-set="cols">' +
+           seg("cols","3","S") + seg("cols","auto","M") + seg("cols","2","L") + seg("cols","1","XL") +
+         '</div></div>' +
+       '<div class="row"><span class="lbl">Now-playing line</span>' + sw("showNow") + '</div>' +
+       '<div class="row"><span class="lbl">Recently used row</span>' + sw("showRecent") + '</div>' +
+       '<div class="row"><span class="lbl">Search button</span>' + sw("showSearch") + '</div>' +
+       '<div class="row"><span class="lbl">“Other” section</span>' + sw("showUngrouped") + '</div>' +
+       '<div class="row"><span class="lbl">“Playlists” filter</span>' + sw("showPlaylists") + '</div>' +
+       '<div class="row"><span class="lbl">Brightness bar</span>' + sw("showBri") + '</div>' +
+       '<div class="row"><span class="lbl">Live preview (Peek)</span>' + sw("peek") + '</div>' +
+       '</div>';
+
+  var np = playlistIds().length;
+  h += '<div class="sec">Device</div><div class="box">' +
+       '<div class="row"><span class="lbl">Address</span>' +
+         '<span class="sub">' + esc(addr || location.hostname || "—") + '</span></div>' +
+       '<div class="row"><span class="lbl">Presets found</span>' +
+         '<span class="sub">' + (order.length - np) + ' + ' + np + ' playlists' +
+         (demo ? " (demo)" : "") + '</span></div></div>' +
+       '<button class="btn" id="reload">Reload preset list</button>';
+
+  h += '<div class="sec">Backup &amp; sync</div><div class="box">' +
+       '<div class="row"><span class="lbl">Keep a copy on the device</span>' + sw("sync") + '</div>' +
+       '</div>' +
+       '<div class="btn2"><button class="btn" id="dSave">Save to device</button>' +
+       '<button class="btn" id="dLoad">Load from device</button></div>' +
+       '<button class="btn" id="showJson">Export / import JSON</button>' +
+       '<div id="jsonWrap" class="hide" style="margin-top:10px">' +
+         '<textarea id="json" spellcheck="false"></textarea>' +
+         '<button class="btn" id="impJson">Import from box above</button></div>';
+
+  $("pBody").innerHTML = h;
+  $("pBody").scrollTop = 0;
+}
+function seg(key,val,lbl){
+  return '<button data-v="' + val + '"' + (String(cfg[key]) === val ? ' class="sel"' : '') + '>' + lbl + '</button>';
+}
+function sw(key){ return '<span class="sw' + (cfg[key] ? " on" : "") + '" data-tog="' + key + '"></span>'; }
+function pf(val,lbl){ return '<button data-v="' + val + '"' + (pickF === val ? ' class="sel"' : '') + '>' + lbl + '</button>'; }
+
+function renderGroup(){
+  var g = groupById(editId);
+  if (!g){ screen = "main"; return renderPanel(); }
+  $("pTitle").textContent = g.name;
+  var h = '<div class="sec">Group name</div><div class="box"><div class="row">' +
+          '<input class="txt" id="gName" value="' + esc(g.name) + '" maxlength="40"></div></div>';
+
+  h += '<div class="sec">Presets in this group</div><div class="box">';
+  var list = g.presets.filter(exists);
+  if (!list.length){
+    h += '<div class="row"><span class="lbl" style="color:var(--tx2)">Empty — add some below</span></div>';
+  } else {
+    g.presets.forEach(function(pid,i){
+      if (!presets[pid]) return;
+      h += '<div class="row">' +
+             '<button class="ib" data-pm="' + i + '" data-d="-1"' + (i === 0 ? " disabled" : "") + '>' + ICON.up + '</button>' +
+             '<button class="ib" data-pm="' + i + '" data-d="1"' + (i === g.presets.length-1 ? " disabled" : "") + '>' + ICON.down + '</button>' +
+             '<span class="lbl">' + esc(presets[pid].n) + '</span>' +
+             '<button class="ib dz" data-rm="' + i + '">' + ICON.del + '</button>' +
+           '</div>';
+    });
+  }
+  h += '</div><button class="btn pri" id="addP">+ Add presets</button>' +
+       '<button class="btn" id="delG" style="color:var(--warn)">Delete group</button>';
+  $("pBody").innerHTML = h;
+  $("pBody").scrollTop = 0;
+}
+
+function renderPick(){
+  var g = groupById(editId);
+  if (!g){ screen = "main"; return renderPanel(); }
+  $("pTitle").textContent = "Add to " + g.name;
+  var ids = order.filter(function(id){
+    return pickF === "all" || (pickF === "pl") === !!presets[id].pl;
+  });
+  var h = '<div class="box"><div class="row"><span class="lbl">Show</span>' +
+            '<div class="seg" data-pf="1">' +
+              pf("all","All") + pf("ps","Presets") + pf("pl","Playlists") +
+            '</div></div></div>' +
+          '<div class="sec">Tap to add or remove</div><div class="box">';
+  if (!ids.length) h += '<div class="row"><span class="lbl" style="color:var(--tx2)">Nothing to show</span></div>';
+  ids.forEach(function(id){
+    var on = g.presets.indexOf(id) >= 0;
+    h += '<button class="pick" data-add="' + id + '">' +
+           '<span class="chk' + (on ? " on" : "") + '">' + ICON.tick + '</span>' +
+           '<span class="lbl">' + esc(presets[id].n) + '</span>' +
+           '<span class="sub">' + (presets[id].pl ? '<span class="plb">&#9654;</span> ' : "") + id + '</span>' +
+         '</button>';
+  });
+  h += '</div><button class="btn pri" id="doneP">Done</button>';
+  $("pBody").innerHTML = h;
+  $("pBody").scrollTop = 0;
+}
+
+/* ---------- events ---------- */
+$("mBtn").onclick  = openPanel;
+$("xBtn").onclick  = closePanel;
+$("bBtn").onclick  = back;
+$("scrim").onclick = closePanel;
+$("pwr").onclick   = function(){ send({on:!st.on}); };
+
+/* tap the address to copy it */
+$("name").onclick = function(){
+  if (!addr) return;
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText("http://" + addr).then(function(){ toast("Copied " + addr); },
+                                                        function(){ toast(addr); });
+  else toast(addr);
+};
+
+/* search */
+$("sBtn").onclick = function(){
+  var f = $("find"), on = !f.classList.contains("on");
+  f.classList.toggle("on", on);
+  $("sBtn").classList.toggle("on", on);
+  if (on) $("q").focus();
+  else if (query){ query = ""; $("q").value = ""; render(); }
+  measure();
+};
+$("q").addEventListener("input", function(){
+  query = this.value.trim().toLowerCase();
+  render();
+});
+$("q").addEventListener("keydown", function(e){ if (e.key === "Escape") $("sBtn").onclick(); });
+
+/* tap the now-playing line to jump to the tile that is running */
+$("now").onclick = function(){
+  var act = (st.pl != null && st.pl > 0) ? st.pl : st.ps;
+  if (!(act > 0) || !presets[act]) return;
+  if (!document.querySelector('.ps[data-p="' + act + '"]')){ focus = null; query = ""; $("q").value = ""; render(); }
+  var el = document.querySelector('.ps[data-p="' + act + '"]');
+  if (el && el.scrollIntoView) el.scrollIntoView({block:"center", behavior:"smooth"});
+};
+
+/* chips filter, rail jumps */
+$("chips").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if (!b) return;
+  var id = b.dataset.g;
+  setFocus((id === "all" || focus === id) ? null : id);
+});
+$("rail").addEventListener("click", function(e){
+  var b = e.target.closest(".ri"); if (!b) return;
+  setFocus(b.dataset.r === "all" ? null : b.dataset.r);
+});
+
+/* tiles, group headings (filter) and the chevron (collapse) */
+$("main").addEventListener("click", function(e){
+  var t = e.target.closest(".ps");
+  if (t){ applyPreset(parseInt(t.dataset.p,10)); return; }
+
+  var c = e.target.closest("[data-col]");        // chevron: collapse in place
+  if (c){
+    var id = c.dataset.col;
+    cfg.collapsed[id] = !cfg.collapsed[id];
+    if (!cfg.collapsed[id]) delete cfg.collapsed[id];
+    saveCfg();
+    c.closest(".gsec").classList.toggle("col", !!cfg.collapsed[id]);
+    return;
+  }
+  if (e.target.closest("[data-all]")){ setFocus(null); return; }
+
+  var h = e.target.closest("[data-foc]");        // heading: show only this group
+  if (h) setFocus(focus === h.dataset.foc ? null : h.dataset.foc);
+});
+
+function setFocus(id){
+  focus = id;
+  if (query){ query = ""; $("q").value = ""; }
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* rail follows the section you are looking at */
+var spyQ = 0;
+window.addEventListener("scroll", function(){
+  if (spyQ || focus || query || !wide()) return;
+  spyQ = 1;
+  requestAnimationFrame(function(){
+    spyQ = 0;
+    var hh = document.querySelector("header").offsetHeight + 14, best = "all";
+    var l = document.querySelectorAll(".gsec");
+    for (var i=0;i<l.length;i++) if (l[i].getBoundingClientRect().top <= hh) best = l[i].dataset.s;
+    if (best !== spySel){ spySel = best; renderRail(); }
+  });
+}, {passive:true});
+window.addEventListener("resize", function(){ measure(); });
+
+var briR = $("briR"), briSent = -1;
+briR.addEventListener("input", function(){ briTouch = true; paintBri(); });
+["change","pointerup","touchend","mouseup"].forEach(function(ev){
+  briR.addEventListener(ev, function(){
+    var v = parseInt(briR.value,10);
+    briTouch = false;
+    if (v === briSent) return;          // the same drag fires several of these
+    briSent = v; st.bri = v;
+    send({on:true, bri:v});
+    setTimeout(function(){ briSent = -1; }, 400);
+  });
+});
+
+/* panel: delegated clicks */
+$("pBody").addEventListener("click", function(e){
+  var t = e.target, el;
+
+  /* ---- main screen ---- */
+  if ((el = t.closest("[data-tog]"))){
+    var k = el.dataset.tog; cfg[k] = !cfg[k]; saveCfg();
+    el.classList.toggle("on", cfg[k]);
+    if (k === "showBri"){ $("bri").classList.toggle("hide", !cfg.showBri); fitDock(); }
+    if (k === "showNow") paintNow();
+    if (k === "peek") peekApply();
+    if (k === "showSearch") $("sBtn").classList.toggle("hide", !cfg.showSearch);
+    render();
+    return;
+  }
+  if ((el = t.closest(".seg > button"))){
+    var key = el.parentNode.dataset.set;
+    Array.prototype.forEach.call(el.parentNode.children, function(c){ c.classList.remove("sel"); });
+    el.classList.add("sel");
+    if (!key){ pickF = el.dataset.v; renderPick(); return; }     // picker filter
+    cfg[key] = el.dataset.v; saveCfg();
+    if (key === "theme") applyTheme(); else render();
+    return;
+  }
+  if ((el = t.closest("[data-acc]"))){
+    cfg.accent = el.dataset.acc; saveCfg(); applyTheme(); renderMain(); return;
+  }
+  if ((el = t.closest("[data-shade]"))){
+    cfg.shade = el.dataset.shade; saveCfg(); applyTheme(); renderMain();
+    if (document.documentElement.getAttribute("data-t") !== "dark") toast("Applies in dark mode");
+    return;
+  }
+  if ((el = t.closest("[data-mv]"))){
+    var i = +el.dataset.mv, d = +el.dataset.d;
+    if (move(cfg.groups, i, d)){ saveCfg(); renderMain(); render(); }
+    return;
+  }
+  if ((el = t.closest("[data-open]"))){
+    editId = el.dataset.open; screen = "group"; renderPanel(); return;
+  }
+  if (t.closest("#addG")){
+    var g = {id:uid(), name:"Group " + (cfg.groups.length+1), presets:[]};
+    cfg.groups.push(g); saveCfg();
+    editId = g.id; screen = "group"; renderPanel(); render();
+    setTimeout(function(){ var n = $("gName"); if (n){ n.focus(); n.select(); } }, 260);
+    return;
+  }
+  if (t.closest("#reload")){
+    loadPresets().then(function(){ renderPanel(); render(); toast(order.length + " presets"); });
+    return;
+  }
+  if (t.closest("#dSave")){ devSave(false); return; }
+  if (t.closest("#dLoad")){ devLoad(false).then(function(){ renderPanel(); }); return; }
+  if (t.closest("#showJson")){
+    var w = $("jsonWrap"); w.classList.toggle("hide");
+    if (!w.classList.contains("hide")) $("json").value = JSON.stringify(cfg, null, 1);
+    return;
+  }
+  if (t.closest("#impJson")){
+    try{
+      merge(JSON.parse($("json").value));
+      saveCfg(); applyTheme(); renderPanel(); render(); toast("Imported");
+    }catch(err){ toast("That is not valid JSON"); }
+    return;
+  }
+
+  /* ---- group screen ---- */
+  if ((el = t.closest("[data-pm]"))){
+    var gg = groupById(editId);
+    if (gg && move(gg.presets, +el.dataset.pm, +el.dataset.d)){ saveCfg(); renderGroup(); }
+    return;
+  }
+  if ((el = t.closest("[data-rm]"))){
+    var g2 = groupById(editId);
+    if (g2){ g2.presets.splice(+el.dataset.rm, 1); saveCfg(); renderGroup(); }
+    return;
+  }
+  if (t.closest("#addP")){ screen = "pick"; renderPanel(); return; }
+  if (t.closest("#delG")){
+    var g3 = groupById(editId);
+    if (g3 && confirm('Delete group "' + g3.name + '"? The presets themselves are not touched.')){
+      cfg.groups = cfg.groups.filter(function(x){ return x.id !== editId; });
+      delete cfg.collapsed[editId];
+      if (focus === editId) focus = null;
+      saveCfg(); editId = null; screen = "main"; renderPanel(); render();
+    }
+    return;
+  }
+
+  /* ---- picker screen ---- */
+  if ((el = t.closest("[data-add]"))){
+    var g4 = groupById(editId); if (!g4) return;
+    var pid = +el.dataset.add, k2 = g4.presets.indexOf(pid);
+    if (k2 >= 0) g4.presets.splice(k2,1); else g4.presets.push(pid);
+    saveCfg();
+    var chk = el.querySelector(".chk"); chk.classList.toggle("on", k2 < 0);
+    return;
+  }
+  if (t.closest("#doneP")){ screen = "group"; renderPanel(); return; }
+});
+
+/* live rename */
+$("pBody").addEventListener("input", function(e){
+  if (e.target.id !== "gName") return;
+  var g = groupById(editId); if (!g) return;
+  g.name = e.target.value.slice(0,40) || "Group";
+  $("pTitle").textContent = g.name;
+  saveCfg(); render();
+});
+
+/* ---------- boot ---------- */
+loadCfg();
+applyTheme();
+$("bri").classList.toggle("hide", !cfg.showBri);
+$("sBtn").classList.toggle("hide", !cfg.showSearch);
+measure();
+
+loadPresets().then(function(){
+  render(); paintNow(); paintPower(); peekApply();
+  return loadState();
+}).then(function(){
+  return loadInfo();
+}).then(function(){
+  /* first run on this browser: try the copy stored on the device */
+  var have = false;
+  try{ have = !!localStorage.getItem(LS); }catch(e){}
+  if (!have && !demo) return devLoad(true);
+});
+
+/* refresh while the page is visible */
+setInterval(function(){
+  if (document.hidden || panelOpen() || briTouch || busy) return;
+  if (!ws || ws.readyState !== 1) loadState();      // the socket already pushes changes
+}, 5000);
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden){ stopLive(); return; }       // don't make the ESP stream to a hidden tab
+  loadState(); peekApply();
+});
+</script>
+</body>
+</html>
